@@ -37,7 +37,7 @@ depends = ["tools", "tmux-plugins", "claude", "agent-skills"]
 run = "mise doctor >/dev/null"
 
 [tasks.stow-desktop]
-run = "stow -R --no-folding -t ~ alacritty fuzzel ghostty hypr mako waybar xournalpp"
+run = "stow -R --no-folding -t ~ alacritty fuzzel ghostty hypr mako waybar wlogout xournalpp"
 
 [tasks.fonts]
 run = "./scripts/install_jetbrains_mono.sh"
@@ -50,3 +50,7 @@ run = "true"
 [tasks.trackpoint]
 description = "thinkpad-only, uses sudo; not part of any profile"
 run = "./scripts/install_trackpoint.sh"
+
+[tasks.greetd]
+description = "laptop-only, uses sudo; not part of any profile"
+run = "./scripts/install_greetd.sh"
