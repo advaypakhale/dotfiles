@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Toggle a terminal app in a floating window: close it if open, otherwise launch it.
+set -euo pipefail
+
+class="bar.$(basename "$1")"
+pid=$(hyprctl clients -j | jq -r --arg c "$class" '.[] | select(.class == $c) | .pid' | head -n1)
+
+if [ -n "$pid" ]; then
+  kill "$pid"
+else
+  exec setsid alacritty --class "$class" -e "$@"
+fi

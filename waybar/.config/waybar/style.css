@@ -1,0 +1,113 @@
+* {
+  font-family: "Adwaita Sans", "Symbols Nerd Font";
+  font-size: 11pt;
+  font-weight: bold;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: #ffffff;
+}
+
+tooltip {
+  background: #36363a;
+  border-radius: 12px;
+}
+
+tooltip label {
+  color: #ffffff;
+  font-weight: normal;
+}
+
+#clock,
+#network,
+#bluetooth,
+#wireplumber,
+#battery {
+  margin: 3px 0;
+  border-radius: 999px;
+  transition: background-color 150ms;
+}
+
+#clock:hover,
+#network:hover,
+#bluetooth:hover,
+#wireplumber:hover,
+#battery:hover {
+  background-color: rgba(255, 255, 255, 0.17);
+}
+
+#workspaces {
+  margin-left: 6px;
+}
+
+#workspaces button {
+  min-width: 0;
+  padding: 0 2.5px;
+  background: none;
+  box-shadow: none;
+}
+
+#workspaces button label {
+  font-size: 0;
+  min-width: 6px;
+  min-height: 6px;
+  margin: 13px 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#workspaces button:hover label {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+#workspaces button.active label {
+  min-width: 26px;
+  min-height: 8px;
+  margin: 12px 0;
+  background: #ffffff;
+}
+
+#clock {
+  padding: 0 12px;
+}
+
+#status {
+  margin-right: 3px;
+}
+
+#network,
+#bluetooth,
+#wireplumber,
+#battery {
+  font-size: 17px;
+  font-weight: normal;
+  padding: 0 9px;
+}
+
+#network,
+#bluetooth,
+#wireplumber {
+  min-width: 20px;
+  padding: 0 6px;
+}
+
+#wireplumber {
+  font-size: 21px;
+}
+
+#battery {
+  font-size: 11pt;
+  font-weight: bold;
+}
+
+#battery.warning:not(.charging) {
+  color: #f6d32d;
+}
+
+#battery.critical:not(.charging) {
+  color: #ff7b63;
+}

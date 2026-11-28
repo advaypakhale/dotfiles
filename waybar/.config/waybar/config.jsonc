@@ -1,0 +1,66 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 0,
+
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["group/status"],
+
+  "group/status": {
+    "orientation": "horizontal",
+    "modules": ["network", "bluetooth", "wireplumber", "battery"]
+  },
+
+  "hyprland/workspaces": {
+    "format": " ",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+  },
+
+  "clock": {
+    "format": "{:%a %b %d  %H:%M}",
+    "tooltip": false,
+    "on-click": "bar-tui bar-calendar"
+  },
+
+  "network": {
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%",
+    "tooltip-format-ethernet": "{ifname}",
+    "on-click": "bar-tui nmtui connect"
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "{controller_alias}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "bar-tui bluetui"
+  },
+
+  "wireplumber": {
+    "format": "{icon}",
+    "format-muted": "󰝟",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "tooltip-format": "{volume}%",
+    "on-click": "bar-tui wiremix",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+
+  "battery": {
+    "format": "<span size='13pt'>{icon}</span>  {capacity}%",
+    "format-charging": "<span size='13pt'> {icon}</span>  {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "states": { "warning": 20, "critical": 10 },
+    "tooltip-format": "{timeTo}",
+    "on-click": "bar-power"
+  }
+}

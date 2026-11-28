@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Pick a power profile from a fuzzel menu.
+set -euo pipefail
+
+current=$(powerprofilesctl get)
+choice=$(printf '%s\n' "Power Saver" "Balanced" "Performance" |
+  fuzzel --dmenu --override=main.hide-before-typing=no --placeholder "Power mode: $current") || exit 0
+
+case "$choice" in
+  "Power Saver") powerprofilesctl set power-saver ;;
+  "Balanced") powerprofilesctl set balanced ;;
+  "Performance") powerprofilesctl set performance ;;
+esac
