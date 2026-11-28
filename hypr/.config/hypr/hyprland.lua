@@ -305,19 +305,19 @@ local function hideFocus()
     })
 end
 
--- Move focus with mainMod + arrow keys
-for _, direction in ipairs({ "left", "right", "up", "down" }) do
+-- Move the active window within the workspace with mainMod + arrow keys
+for direction, short in pairs({ left = "l", right = "r", up = "u", down = "d" }) do
     hl.bind(mainMod .. " + " .. direction, function()
         showFocus()
-        hl.dispatch(hl.dsp.focus({ direction = direction }))
+        hl.dispatch(hl.dsp.window.move({ direction = short }))
     end)
 end
 
--- Move the active window with mainMod + SHIFT + arrow keys
-for direction, short in pairs({ left = "l", right = "r", up = "u", down = "d" }) do
+-- Move the active window to the previous or next workspace with mainMod + SHIFT + left/right
+for direction, offset in pairs({ left = "r-1", right = "r+1" }) do
     hl.bind(mainMod .. " + SHIFT + " .. direction, function()
         showFocus()
-        hl.dispatch(hl.dsp.window.move({ direction = short }))
+        hl.dispatch(hl.dsp.window.move({ workspace = offset }))
     end)
 end
 
