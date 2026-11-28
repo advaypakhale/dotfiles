@@ -54,3 +54,7 @@ run = "./scripts/install_trackpoint.sh"
 [tasks.greetd]
 description = "laptop-only, uses sudo; not part of any profile"
 run = "./scripts/install_greetd.sh"
+
+[tasks.faillock]
+description = "laptop-only, uses sudo; not part of any profile"
+run = "./scripts/install_faillock.sh"
