@@ -1,9 +1,7 @@
-# CachyOS ships its defaults here; other distros have no such file.
 if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
     source /usr/share/cachyos-fish-config/cachyos-config.fish
 end
 
-# Disable the CachyOS fastfetch greeting
 function fish_greeting; end
 
 fish_add_path ~/.local/bin

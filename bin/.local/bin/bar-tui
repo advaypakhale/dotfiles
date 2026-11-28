@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Toggle a terminal app in a floating window: close it if open, otherwise launch it.
 set -euo pipefail
 
 class="bar.$(basename "$1")"

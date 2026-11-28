@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Show the previous, current and next month; any key closes.
 printf '\e[?25l'
 cal -3 --color=always | head -n 8
 read -rsn1

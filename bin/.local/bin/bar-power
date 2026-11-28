@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Pick a power profile from a fuzzel menu.
 set -euo pipefail
 
 current=$(powerprofilesctl get)
