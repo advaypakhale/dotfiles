@@ -6,11 +6,6 @@ end
 # Disable the CachyOS fastfetch greeting
 function fish_greeting; end
 
-# Start Hyprland when logging in on tty1
-if status is-login; and test -z "$WAYLAND_DISPLAY"; and test (tty) = /dev/tty1
-    exec start-hyprland
-end
-
 fish_add_path ~/.local/bin
 
 set -gx EDITOR nvim
