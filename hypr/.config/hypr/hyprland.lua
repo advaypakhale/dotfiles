@@ -312,7 +312,6 @@ for _, direction in ipairs({ "left", "right", "up", "down" }) do
         hl.dispatch(hl.dsp.focus({ direction = direction }))
     end)
 end
-hl.bind(mainMod .. " + Super_L", hideFocus, { release = true, transparent = true })
 
 -- Move the active window with mainMod + SHIFT + arrow keys
 for direction, short in pairs({ left = "l", right = "r", up = "u", down = "d" }) do
@@ -325,7 +324,7 @@ end
 -- ALT + Tab cycles every window on every workspace in most-recently-used order,
 -- ALT + SHIFT + Tab goes backwards. The order is snapshotted on the first press,
 -- because each focus change rewrites the focus history mid-cycle. Releasing ALT
--- ends the cycle; the bind needs `transparent` to fire after a combo.
+-- ends the cycle.
 local altTab = { windows = nil, index = 1, focused = nil }
 
 local function altTabStep(direction)
@@ -349,10 +348,17 @@ end
 
 hl.bind("ALT + Tab",         function() altTabStep(1) end)
 hl.bind("ALT + SHIFT + Tab", function() altTabStep(-1) end)
-hl.bind("ALT + Alt_L", function()
-    altTab.windows = nil
-    hideFocus()
-end, { release = true, transparent = true })
+-- Release binds on modifiers do not fire reliably after a combo, so watch the
+-- raw key events instead. XKB keycodes: Alt 64/108, Super 133/134.
+hl.on("input.keyboard.key", function(keycode, _, state)
+    if state ~= 0 then return end
+    if keycode == 64 or keycode == 108 then
+        altTab.windows = nil
+        hideFocus()
+    elseif keycode == 133 or keycode == 134 then
+        hideFocus()
+    end
+end)
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
