@@ -52,6 +52,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("wl-paste --watch cliphist store")
+    hl.exec_cmd("otd-daemon")
 end)
 
 
@@ -95,10 +96,10 @@ hl.config({
         gaps_in  = 5,
         gaps_out = 10,
 
-        border_size = 1,
+        border_size = 2,
 
         col = {
-            active_border   = "rgba(ffffff12)",
+            active_border   = "rgba(81d0ff80)",
             inactive_border = "rgba(ffffff12)",
         },
 
@@ -288,9 +289,11 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
--- Move to the previous or next workspace with mainMod + left/right
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ workspace = "r-1" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ workspace = "r+1" }))
+-- Move focus with mainMod + arrow keys
+hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
 -- Move the active window with mainMod + SHIFT + arrow keys
 hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "l" }))
@@ -298,15 +301,33 @@ hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "r" }))
 hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "u" }))
 hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "d" }))
 
--- Cycle windows on the current workspace with ALT + Tab, backwards with ALT + SHIFT + Tab
-hl.bind("ALT + Tab", function()
-    hl.dispatch(hl.dsp.window.cycle_next())
+-- ALT + Tab cycles every window on every workspace in most-recently-used order,
+-- ALT + SHIFT + Tab goes backwards. The order is snapshotted on the first press,
+-- because each focus change rewrites the focus history mid-cycle. Releasing ALT
+-- ends the cycle; the bind needs `transparent` to fire after a combo.
+local altTab = { windows = nil, index = 1, focused = nil }
+
+local function altTabStep(direction)
+    local active = hl.get_active_window()
+    if not altTab.windows or not active or active.address ~= altTab.focused then
+        altTab.windows = {}
+        for _, w in ipairs(hl.get_windows()) do
+            if w.mapped and not w.hidden then table.insert(altTab.windows, w) end
+        end
+        table.sort(altTab.windows, function(a, b) return a.focus_history_id < b.focus_history_id end)
+        altTab.index = 1
+    end
+    local count = #altTab.windows
+    if count < 2 then return end
+    altTab.index = (altTab.index - 1 + direction) % count + 1
+    altTab.focused = altTab.windows[altTab.index].address
+    hl.dispatch(hl.dsp.focus({ window = "address:" .. altTab.focused }))
     hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
-end)
-hl.bind("ALT + SHIFT + Tab", function()
-    hl.dispatch(hl.dsp.window.cycle_next({ next = false }))
-    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
-end)
+end
+
+hl.bind("ALT + Tab",         function() altTabStep(1) end)
+hl.bind("ALT + SHIFT + Tab", function() altTabStep(-1) end)
+hl.bind("ALT + Alt_L", function() altTab.windows = nil end, { release = true, transparent = true })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
