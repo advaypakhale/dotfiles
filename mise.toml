@@ -37,7 +37,7 @@ depends = ["tools", "tmux-plugins", "claude", "agent-skills"]
 run = "mise doctor >/dev/null"
 
 [tasks.stow-desktop]
-run = "stow -R --no-folding -t ~ alacritty ghostty xournalpp"
+run = "stow -R --no-folding -t ~ alacritty fuzzel ghostty hypr mako waybar xournalpp"
 
 [tasks.fonts]
 run = "./scripts/install_jetbrains_mono.sh"
