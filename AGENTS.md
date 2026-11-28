@@ -50,8 +50,8 @@ one code path. `mise run bootstrap` (server) or `mise run desktop`.
   radius 30. The bar is transparent over it.
 - Bar: 32px, Adwaita Sans 11pt bold, white hover at 17% (GNOME Shell).
 - Gaps: 5 inner, 10 outer (Omarchy 3).
-- Configs that start from a tool's stock file keep its structure and
-  defaults. Change only the lines a feature needs.
-- Config files and scripts carry no comments.
+- Configs that start from a tool's stock file keep its structure,
+  comments and defaults. Change only the lines a feature needs.
+- Do not add comments of your own to config files or scripts.
 - Render and screenshot a change before calling it done.
 - Hyprland window rules full-match the class regex.
