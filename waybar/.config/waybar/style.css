@@ -47,30 +47,14 @@ tooltip label {
 }
 
 #workspaces button {
-  min-width: 0;
-  padding: 0 2.5px;
-  background: none;
-  box-shadow: none;
+  all: initial;
+  padding: 0 6px;
+  margin: 0 1.5px;
+  min-width: 9px;
 }
 
-#workspaces button label {
-  font-size: 0;
-  min-width: 6px;
-  min-height: 6px;
-  margin: 13px 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-#workspaces button:hover label {
-  background: rgba(255, 255, 255, 0.85);
-}
-
-#workspaces button.active label {
-  min-width: 26px;
-  min-height: 8px;
-  margin: 12px 0;
-  background: #ffffff;
+#workspaces button.empty {
+  opacity: 0.5;
 }
 
 #clock {

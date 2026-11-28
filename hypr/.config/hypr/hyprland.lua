@@ -354,11 +354,11 @@ end)
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key, function()
+    hl.bind(mainMod .. " + code:" .. (key == 0 and 19 or key + 9), function()
         showFocus()
         hl.dispatch(hl.dsp.focus({ workspace = i }))
     end)
-    hl.bind(mainMod .. " + SHIFT + " .. key, function()
+    hl.bind(mainMod .. " + SHIFT + code:" .. (key == 0 and 19 or key + 9), function()
         showFocus()
         hl.dispatch(hl.dsp.window.move({ workspace = i }))
     end)
