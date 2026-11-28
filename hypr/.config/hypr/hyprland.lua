@@ -28,6 +28,7 @@ hl.monitor({
     position = "auto",
     scale    = 1,
 })
+pcall(require, "monitors")
 
 
 ---------------------
