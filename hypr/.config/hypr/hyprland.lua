@@ -405,15 +405,14 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Scree
 hl.bind("ALT + Print",   hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots"))
 
 -- Closing the lid while another monitor is connected turns the laptop screen
--- off, so its workspaces move to the external monitors; opening it restores it.
+-- off, so its workspaces move to the external monitors. Opening it reloads the
+-- config, which drops that rule and reapplies the configured monitor layout.
 hl.bind("switch:on:Lid Switch", function()
     if #hl.get_monitors() > 1 then
         hl.monitor({ output = "eDP-1", disabled = true })
     end
 end, { locked = true })
-hl.bind("switch:off:Lid Switch", function()
-    hl.monitor({ output = "eDP-1", disabled = false, mode = "preferred", position = "auto", scale = 1 })
-end, { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("hyprctl reload"), { locked = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
