@@ -4,8 +4,11 @@ User environment for any machine, including ones not administered: no root,
 one code path. `mise run bootstrap` (server) or `mise run desktop`.
 
 - Scope test: on a machine I don't administer, is my environment broken
-  without it? Yes → belongs here. Needs root → belongs in the homelab
-  ansible repo, which calls this one and is never called by it.
+  without it? Yes → belongs here. Root setup for homelab machines belongs
+  in the homelab ansible repo, which calls this one and is never called
+  by it.
+- Root setup for my own laptop lives here as an opt-in mise task that uses
+  sudo and is in no profile, like `trackpoint` and `greetd`.
 - Prerequisites (git, curl, stow, a compiler) are the machine's job.
 - Tools are pinned in `mise/.config/mise/config.toml` + `mise.lock`; nvim
   stays on nightly. Neovim's own toolchain (node, python, and a source-built
