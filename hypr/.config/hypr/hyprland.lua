@@ -99,7 +99,7 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = "rgba(81d0ff80)",
+            active_border   = "rgba(ffffff12)",
             inactive_border = "rgba(ffffff12)",
         },
 
@@ -289,17 +289,38 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
+-- The focused window only stands out (solid border, other windows dimmed)
+-- while navigating with mainMod + arrows, mainMod + SHIFT + arrows or
+-- ALT + Tab, and returns to normal when the modifier is released.
+local function showFocus()
+    hl.config({
+        general    = { col = { active_border = "rgb(ffffff)" } },
+        decoration = { dim_inactive = true, dim_strength = 0.3 },
+    })
+end
+local function hideFocus()
+    hl.config({
+        general    = { col = { active_border = "rgba(ffffff12)" } },
+        decoration = { dim_inactive = false },
+    })
+end
+
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+for _, direction in ipairs({ "left", "right", "up", "down" }) do
+    hl.bind(mainMod .. " + " .. direction, function()
+        showFocus()
+        hl.dispatch(hl.dsp.focus({ direction = direction }))
+    end)
+end
+hl.bind(mainMod .. " + Super_L", hideFocus, { release = true, transparent = true })
 
 -- Move the active window with mainMod + SHIFT + arrow keys
-hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "l" }))
-hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "d" }))
+for direction, short in pairs({ left = "l", right = "r", up = "u", down = "d" }) do
+    hl.bind(mainMod .. " + SHIFT + " .. direction, function()
+        showFocus()
+        hl.dispatch(hl.dsp.window.move({ direction = short }))
+    end)
+end
 
 -- ALT + Tab cycles every window on every workspace in most-recently-used order,
 -- ALT + SHIFT + Tab goes backwards. The order is snapshotted on the first press,
@@ -321,20 +342,30 @@ local function altTabStep(direction)
     if count < 2 then return end
     altTab.index = (altTab.index - 1 + direction) % count + 1
     altTab.focused = altTab.windows[altTab.index].address
+    showFocus()
     hl.dispatch(hl.dsp.focus({ window = "address:" .. altTab.focused }))
     hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end
 
 hl.bind("ALT + Tab",         function() altTabStep(1) end)
 hl.bind("ALT + SHIFT + Tab", function() altTabStep(-1) end)
-hl.bind("ALT + Alt_L", function() altTab.windows = nil end, { release = true, transparent = true })
+hl.bind("ALT + Alt_L", function()
+    altTab.windows = nil
+    hideFocus()
+end, { release = true, transparent = true })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + " .. key, function()
+        showFocus()
+        hl.dispatch(hl.dsp.focus({ workspace = i }))
+    end)
+    hl.bind(mainMod .. " + SHIFT + " .. key, function()
+        showFocus()
+        hl.dispatch(hl.dsp.window.move({ workspace = i }))
+    end)
 end
 
 -- Example special workspace (scratchpad)
@@ -342,8 +373,14 @@ hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse_down", function()
+    showFocus()
+    hl.dispatch(hl.dsp.focus({ workspace = "e+1" }))
+end)
+hl.bind(mainMod .. " + mouse_up", function()
+    showFocus()
+    hl.dispatch(hl.dsp.focus({ workspace = "e-1" }))
+end)
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
