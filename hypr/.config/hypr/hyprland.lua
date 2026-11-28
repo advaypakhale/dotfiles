@@ -36,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal = "alacritty"
-local fileManager = "dolphin"
+local fileManager = "nautilus"
 local menu = "pkill -x fuzzel || fuzzel"
 
 
@@ -63,6 +63,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 
 
 -----------------------
