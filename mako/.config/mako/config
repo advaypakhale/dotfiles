@@ -1,0 +1,25 @@
+font=Adwaita Sans 11
+anchor=top-right
+layer=overlay
+width=499
+height=200
+outer-margin=10
+margin=4
+padding=12
+border-size=1
+border-color=#ffffff0f
+border-radius=18
+background-color=#1e1e2180
+text-color=#ffffffe6
+progress-color=over #ffffff33
+icons=1
+icon-path=/usr/share/icons/Adwaita:/usr/share/icons/hicolor
+max-icon-size=48
+icon-location=left
+markup=1
+format=<span size='small' alpha='55%%'>%a</span>\n<b>%s</b>\n%b
+default-timeout=4000
+max-visible=3
+
+[urgency=critical]
+default-timeout=0
