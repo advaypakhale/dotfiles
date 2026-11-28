@@ -1,0 +1,30 @@
+{
+    "label" : "lock",
+    "action" : "loginctl lock-session",
+    "text" : "Lock",
+    "keybind" : "l"
+}
+{
+    "label" : "suspend",
+    "action" : "systemctl suspend",
+    "text" : "Suspend",
+    "keybind" : "u"
+}
+{
+    "label" : "logout",
+    "action" : "hyprshutdown -t 'Logging out...'",
+    "text" : "Log Out",
+    "keybind" : "e"
+}
+{
+    "label" : "reboot",
+    "action" : "hyprshutdown -t 'Restarting...' -p 'systemctl reboot'",
+    "text" : "Restart",
+    "keybind" : "r"
+}
+{
+    "label" : "shutdown",
+    "action" : "hyprshutdown -t 'Shutting down...' -p 'systemctl poweroff'",
+    "text" : "Shut Down",
+    "keybind" : "s"
+}
