@@ -30,6 +30,7 @@ y = 0
 
 [window]
 decorations = "None"
+dynamic_padding = true
 opacity = 0.95
 blur = true
 
