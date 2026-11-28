@@ -7,7 +7,7 @@
   <property name="zoomGesturesEnabled" value="true"/>
   <property name="selectedToolbar" value="Floating Toolbox (experimental) Copy"/>
   <property name="lastSavePath" value="/home/advay/Desktop"/>
-  <property name="lastOpenPath" value="/home/advay"/>
+  <property name="lastOpenPath" value="/home/advay/Desktop"/>
   <property name="lastImagePath" value=""/>
   <property name="edgePanSpeed" value="15"/>
   <property name="edgePanMaxMult" value="10"/>
@@ -173,10 +173,10 @@
       <attribute name="tool" type="string" value="hand"/>
     </data>
     <data name="stylus">
-      <attribute name="tool" type="string" value="hand"/>
+      <attribute name="tool" type="string" value="showFloatingToolbox"/>
     </data>
     <data name="stylus2">
-      <attribute name="tool" type="string" value="showFloatingToolbox"/>
+      <attribute name="tool" type="string" value="hand"/>
     </data>
     <data name="touch">
       <attribute name="device" type="string" value=""/>
@@ -185,6 +185,10 @@
     </data>
   </data>
   <data name="deviceClasses">
+    <data name="">
+      <attribute name="deviceClass" type="int" value="0"/>
+      <attribute name="deviceSource" type="int" value="0"/>
+    </data>
     <data name="GXTP5100:00 27C6:01E0 Mouse">
       <attribute name="deviceClass" type="int" value="1"/>
       <attribute name="deviceSource" type="int" value="0"/>
