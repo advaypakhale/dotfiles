@@ -5,7 +5,7 @@ if pkill -INT -f '^gpu-screen-recorder'; then
   exit 0
 fi
 
-choice=$(printf '%s\n' "Screenshot selection" "Screenshot screen" "Screenshot window" "Record selection" "Record screen" "Record window" |
+choice=$(printf '%s\n' "Screenshot selection" "Screenshot screen" "Screenshot window" "Record" |
   fuzzel --dmenu --override=main.hide-before-typing=no --placeholder "Capture") || exit 0
 
 shots=~/Pictures/Screenshots
@@ -15,13 +15,11 @@ case "$choice" in
   "Screenshot selection") exec hyprshot -m region -o "$shots" ;;
   "Screenshot screen") exec hyprshot -m output -m active -o "$shots" ;;
   "Screenshot window") exec hyprshot -m window -o "$shots" ;;
-  "Record selection") region=$(slurp -f "%wx%h+%x+%y") || exit 0; target=(-w region -region "$region") ;;
-  "Record screen") target=(-w "$(hyprctl -j monitors | jq -r '.[] | select(.focused).name')") ;;
-  "Record window") target=(-w portal) ;;
+  "Record") ;;
   *) exit 0 ;;
 esac
 
 mkdir -p "$casts"
 file="$casts/Screencast from $(date '+%m-%d-%Y %I:%M:%S %p').mp4"
-gpu-screen-recorder "${target[@]}" -o "$file"
+gpu-screen-recorder -w portal -o "$file" || exit 0
 notify-send -i video-x-generic "Screencast recorded" "$(basename "$file")"
