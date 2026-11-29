@@ -395,9 +395,7 @@ hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("swayosd-client --brightness rai
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("swayosd-client --brightness lower"),                  { locked = true, repeating = true })
 hl.bind("XF86Display",          hl.dsp.exec_cmd("pkill -x nwg-displays || nwg-displays"))
 
-hl.bind("Print",         hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
-hl.bind("ALT + Print",   hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/Screenshots"))
+hl.bind("Print", hl.dsp.exec_cmd("screen-capture"))
 
 hl.bind("switch:on:Lid Switch", function()
     if #hl.get_monitors() > 1 then
