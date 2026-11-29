@@ -29,8 +29,7 @@ hl.monitor({
     scale    = 1,
 })
 pcall(require, "monitors")
-hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
-hl.workspace_rule({ workspace = "2", monitor = "eDP-1" })
+pcall(require, "workspaces")
 
 
 ---------------------
