@@ -78,6 +78,19 @@ tooltip label {
   padding: 0 12px;
 }
 
+#custom-recording {
+  margin: 3px 3px 3px 0;
+  padding: 0 12px;
+  border-radius: 999px;
+  background-color: #c01c28;
+  color: #fafafb;
+  transition: background-color 150ms;
+}
+
+#custom-recording:hover {
+  background-color: #d61f2d;
+}
+
 #mpris {
   padding: 0 12px;
 }

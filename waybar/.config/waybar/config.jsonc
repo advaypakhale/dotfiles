@@ -9,7 +9,7 @@
 
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["mpris", "group/status"],
+  "modules-right": ["custom/recording", "mpris", "group/status"],
 
   "group/status": {
     "orientation": "horizontal",
@@ -28,6 +28,14 @@
     },
     "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
     "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+  },
+
+  "custom/recording": {
+    "exec": "ps -o etimes= -C gpu-screen-recorder | awk '{ printf \"%d:%02d\\n\", $1 / 60, $1 % 60 }'",
+    "interval": 1,
+    "format": "{}  󰓛",
+    "tooltip": false,
+    "on-click": "pkill -INT -f '^gpu-screen-recorder'"
   },
 
   "mpris": {
