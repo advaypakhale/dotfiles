@@ -56,6 +56,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("swayosd-server")
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("otd-daemon")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme Adwaita")
 end)
 
 
@@ -65,6 +66,7 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
+hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
@@ -387,10 +389,11 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume lower"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"),   { locked = true, repeating = true })
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),     { locked = true })
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"),   { locked = true })
 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("swayosd-client --brightness raise"),                  { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("swayosd-client --brightness lower"),                  { locked = true, repeating = true })
+hl.bind("XF86Display",          hl.dsp.exec_cmd("pkill -x nwg-displays || nwg-displays"))
 
 hl.bind("Print",         hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/Screenshots"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
@@ -428,6 +431,13 @@ local suppressMaximizeRule = hl.window_rule({
 -- suppressMaximizeRule:set_enabled(false)
 
 hl.window_rule({
+    name  = "idle-inhibit-fullscreen",
+    match = { class = ".*" },
+
+    idle_inhibit = "fullscreen",
+})
+
+hl.window_rule({
     -- Fix some dragging issues with XWayland
     name  = "fix-xwayland-drags",
     match = {
@@ -454,6 +464,13 @@ hl.window_rule({
     name  = "size-bar-calendar",
     match = { class = "^bar\\.bar-calendar$" },
     size  = "690 226",
+})
+
+hl.window_rule({
+    name   = "float-nwg-displays",
+    match  = { class = "nwg-displays" },
+    float  = true,
+    center = true,
 })
 
 hl.layer_rule({
