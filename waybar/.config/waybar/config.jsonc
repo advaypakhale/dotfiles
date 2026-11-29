@@ -31,7 +31,7 @@
   },
 
   "custom/recording": {
-    "exec": "ps -o etimes= -C gpu-screen-recorder | awk '{ printf \"%d:%02d\\n\", $1 / 60, $1 % 60 }'",
+    "exec": "screen-capture status",
     "interval": 1,
     "format": "{}  󰓛",
     "tooltip": false,

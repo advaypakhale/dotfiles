@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ${1-} == status ]]; then
+  pid=$(pgrep -f '^gpu-screen-recorder') || exit 0
+  file=$(tr '\0' '\n' <"/proc/$pid/cmdline" | sed -n '/^-o$/{n;p}')
+  [[ -e $file ]] || exit 0
+  elapsed=$(($(date +%s) - $(stat -c %W "$file")))
+  printf '%d:%02d\n' $((elapsed / 60)) $((elapsed % 60))
+  exit 0
+fi
+
 if pkill -INT -f '^gpu-screen-recorder'; then
   exit 0
 fi
