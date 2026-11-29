@@ -9,7 +9,7 @@
 
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["clock"],
-  "modules-right": ["group/status"],
+  "modules-right": ["mpris", "group/status"],
 
   "group/status": {
     "orientation": "horizontal",
@@ -28,6 +28,18 @@
     },
     "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
     "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+  },
+
+  "mpris": {
+    "format": "{status_icon}  {dynamic}",
+    "status-icons": {
+      "playing": "󰐊",
+      "paused": "󰏤"
+    },
+    "dynamic-order": ["title", "artist"],
+    "dynamic-len": 40,
+    "title-len": 30,
+    "tooltip-format": "{player}: {title} - {artist}"
   },
 
   "clock": {

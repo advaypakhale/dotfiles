@@ -25,6 +25,7 @@ tooltip label {
 }
 
 #clock,
+#mpris,
 #network,
 #bluetooth,
 #wireplumber,
@@ -35,6 +36,7 @@ tooltip label {
 }
 
 #clock:hover,
+#mpris:hover,
 #network:hover,
 #bluetooth:hover,
 #wireplumber:hover,
@@ -74,6 +76,14 @@ tooltip label {
 
 #clock {
   padding: 0 12px;
+}
+
+#mpris {
+  padding: 0 12px;
+}
+
+#mpris.paused {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 #status {
