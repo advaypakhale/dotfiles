@@ -27,7 +27,6 @@ one code path. `mise run bootstrap` (server) or `mise run desktop`.
   configs for a native way. Use the native way when one exists. When none
   does, say so and say which part is custom. This check is the agent's
   job, not the reviewer's.
-- Discuss first; implement only after explicit approval.
 
 ## Desktop look (hypr, waybar, fuzzel, mako)
 
