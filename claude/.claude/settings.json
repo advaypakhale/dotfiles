@@ -4,6 +4,14 @@
     "pr": ""
   },
   "model": "opus",
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": true
+  },
+  "modelSettings": {
+    "agy/gemini-4-argon": {
+      "effortLevel": "medium"
+    }
+  },
   "promptSuggestionEnabled": false,
   "tui": "fullscreen",
   "voice": {
@@ -13,6 +21,7 @@
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
+  "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true
 }
