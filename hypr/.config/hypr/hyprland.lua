@@ -30,6 +30,7 @@ hl.monitor({
 })
 pcall(require, "monitors")
 pcall(require, "workspaces")
+pcall(require, "voice")
 
 
 ---------------------
