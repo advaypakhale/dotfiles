@@ -29,3 +29,4 @@ done
 
 # Added by Antigravity CLI installer
 export PATH="/home/advay/.local/bin:$PATH"
+if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi
