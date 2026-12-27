@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# theme [light|dark|toggle|status] — switch TokyoNight light/dark across
-# Alacritty, Ghostty + Neovim via the shared state file ~/.config/theme/mode.
+# theme [light|dark|toggle|status] — switch light/dark across Alacritty,
+# Neovim, tmux, and GTK via ~/.config/theme/mode.
 set -euo pipefail
 
 STATE_DIR="$HOME/.config/theme"
@@ -36,7 +36,7 @@ if command -v tmux >/dev/null && tmux info &>/dev/null; then
   tmux refresh-client -S 2>/dev/null || true
 fi
 
-# Ghostty follows GNOME's color scheme on its own.
+# GTK and libadwaita apps follow GNOME's color scheme.
 if command -v gsettings >/dev/null; then
   [ "$mode" = dark ] && scheme=prefer-dark || scheme=default
   gsettings set org.gnome.desktop.interface color-scheme "$scheme"

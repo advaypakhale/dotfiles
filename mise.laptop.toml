@@ -1,0 +1,165 @@
+[bootstrap.packages]
+# Hyprland session
+"pacman:hyprland" = "latest"
+"pacman:hypridle" = "latest"
+"pacman:hyprlock" = "latest"
+"pacman:hyprpaper" = "latest"
+"pacman:hyprpolkitagent" = "latest"
+"pacman:hyprshot" = "latest"
+"pacman:hyprshutdown" = "latest"
+"pacman:xdg-desktop-portal-hyprland" = "latest"
+"pacman:xorg-xwayland" = "latest"
+"pacman:greetd" = "latest"
+"pacman:greetd-tuigreet" = "latest"
+"pacman:gnome-keyring" = "latest"
+
+# Launcher, notifications, controls
+"pacman:fuzzel" = "latest"
+"pacman:mako" = "latest"
+"pacman:swayosd" = "latest"
+"pacman:wlogout" = "latest"
+"pacman:nwg-displays" = "latest"
+"pacman:cliphist" = "latest"
+"pacman:wl-clipboard" = "latest"
+"pacman:brightnessctl" = "latest"
+"pacman:playerctl" = "latest"
+"pacman:gpu-screen-recorder" = "latest"
+"pacman:power-profiles-daemon" = "latest"
+
+# Bar, network, audio
+"pacman:waybar" = "latest"
+"pacman:networkmanager" = "latest"
+"pacman:bluez" = "latest"
+"pacman:bluez-utils" = "latest"
+"pacman:bluetui" = "latest"
+"pacman:wiremix" = "latest"
+"pacman:wireplumber" = "latest"
+"pacman:pipewire-alsa" = "latest"
+"pacman:pipewire-pulse" = "latest"
+
+# Fonts and theme
+"pacman:adwaita-fonts" = "latest"
+"pacman:ttf-jetbrains-mono-nerd" = "latest"
+"pacman:ttf-nerd-fonts-symbols" = "latest"
+"pacman:noto-fonts" = "latest"
+"pacman:noto-fonts-cjk" = "latest"
+"pacman:noto-fonts-emoji" = "latest"
+"pacman:adw-gtk-theme" = "latest"
+
+# Apps
+"pacman:alacritty" = "latest"
+"pacman:nautilus" = "latest"
+"pacman:loupe" = "latest"
+"pacman:papers" = "latest"
+"pacman:firefox" = "latest"
+"pacman:chromium" = "latest"
+"pacman:discord" = "latest"
+"pacman:telegram-desktop" = "latest"
+"pacman:spotify-launcher" = "latest"
+"pacman:vlc" = "latest"
+"pacman:opentabletdriver" = "latest"
+
+# Dev
+"pacman:base-devel" = "latest"
+"pacman:git" = "latest"
+"pacman:git-lfs" = "latest"
+"pacman:fish" = "latest"
+"pacman:tmux" = "latest"
+"pacman:unzip" = "latest"
+"pacman:cmake" = "latest"
+"pacman:ninja" = "latest"
+"pacman:rustup" = "latest"
+"pacman:docker" = "latest"
+"pacman:docker-buildx" = "latest"
+"pacman:docker-compose" = "latest"
+"pacman:tailscale" = "latest"
+"pacman:rclone" = "latest"
+"pacman:ansible" = "latest"
+"pacman:ansible-lint" = "latest"
+"pacman:molecule" = "latest"
+"pacman:yamllint" = "latest"
+"pacman:opentofu" = "latest"
+"pacman:aws-cli-v2" = "latest"
+"pacman:pre-commit" = "latest"
+"pacman:btop" = "latest"
+
+# AUR
+"aur:displaylink" = "latest"
+
+[bootstrap.files."/etc/security/faillock.conf"]
+source = "faillock/faillock.conf"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/greetd/config.toml"]
+source = "greetd/config.toml"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/etc/pam.d/greetd"]
+source = "greetd/pam"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/usr/local/bin/trackpoint-tune.sh"]
+source = "trackpoint/trackpoint-tune.sh"
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/system/trackpoint-tune.service"]
+source = "trackpoint/trackpoint-tune.service"
+owner = "root"
+group = "root"
+mode = "0644"
+
+[bootstrap.files."/usr/lib/systemd/system-sleep/trackpoint"]
+source = "trackpoint/trackpoint-sleep-hook"
+owner = "root"
+group = "root"
+mode = "0755"
+
+[bootstrap.services."greetd.service"]
+enabled = true
+state = "unchanged"
+
+[bootstrap.services."gnome-keyring-daemon.socket"]
+scope = "user"
+enabled = true
+state = "unchanged"
+
+[bootstrap.services."trackpoint-tune.service"]
+enabled = true
+state = "unchanged"
+
+[bootstrap.repos."~/projects/xournalpp"]
+url = "https://github.com/advaypakhale/xournalpp.git"
+ref = "two-margins"
+
+[dotfiles]
+"~/.config/alacritty" = { source = "alacritty/.config/alacritty", mode = "symlink-each" }
+"~/.config/fuzzel" = { source = "fuzzel/.config/fuzzel", mode = "symlink-each" }
+"~/.config/hypr" = { source = "hypr/.config/hypr", mode = "symlink-each" }
+"~/.config/mako" = { source = "mako/.config/mako", mode = "symlink-each" }
+"~/.config/waybar" = { source = "waybar/.config/waybar", mode = "symlink-each" }
+"~/.config/wlogout" = { source = "wlogout/.config/wlogout", mode = "symlink-each" }
+"~/.config/xournalpp" = { source = "xournalpp/.config/xournalpp", mode = "symlink-each" }
+"~/.local/bin" = { source = "bin/.local/bin", mode = "symlink-each" }
+"~/Pictures/wallpapers/ubuntu-waves.jpg" = { source = "wallpapers/ubuntu-waves.jpg", mode = "symlink" }
+
+[tasks.xournalpp]
+description = "build and install xournalpp-two-margins from the local checkout"
+run = "./scripts/install_xournalpp.sh"
+
+[tasks.bootstrap]
+description = "laptop profile: install toolchains, build xournalpp, apply pointer accel"
+depends = ["tools", "xournalpp"]
+run = """
+if command -v gsettings >/dev/null; then
+  gsettings set org.gnome.desktop.peripherals.mouse speed -0.4
+fi
+mise doctor >/dev/null
+"""
