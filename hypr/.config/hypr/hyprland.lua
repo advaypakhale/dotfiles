@@ -30,7 +30,7 @@ hl.monitor({
 })
 pcall(require, "monitors")
 pcall(require, "workspaces")
-pcall(require, "voice")
+pcall(dofile, "/usr/share/voice-hyprland/voice.lua")
 
 
 ---------------------

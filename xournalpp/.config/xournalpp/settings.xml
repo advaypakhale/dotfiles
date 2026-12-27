@@ -173,10 +173,10 @@
       <attribute name="tool" type="string" value="hand"/>
     </data>
     <data name="stylus">
-      <attribute name="tool" type="string" value="showFloatingToolbox"/>
+      <attribute name="tool" type="string" value="hand"/>
     </data>
     <data name="stylus2">
-      <attribute name="tool" type="string" value="hand"/>
+      <attribute name="tool" type="string" value="showFloatingToolbox"/>
     </data>
     <data name="touch">
       <attribute name="device" type="string" value=""/>
@@ -208,6 +208,10 @@
     <data name="Lenovo Lenovo Legion M300 RGB Gaming Mouse Consumer Control">
       <attribute name="deviceClass" type="int" value="1"/>
       <attribute name="deviceSource" type="int" value="0"/>
+    </data>
+    <data name="OpenTabletDriver Virtual Artist Tablet">
+      <attribute name="deviceClass" type="int" value="2"/>
+      <attribute name="deviceSource" type="int" value="1"/>
     </data>
     <data name="Virtual core XTEST pointer">
       <attribute name="deviceClass" type="int" value="1"/>
