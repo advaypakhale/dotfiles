@@ -1,60 +1,34 @@
-[tasks.stow]
-# --no-folding: without it stow symlinks a whole directory when the target does
-# not exist, so ~/.local/bin and ~/.claude become the repo and anything an
-# installer writes there lands in git.
-description = "symlink server config packages"
-run = """
+[bootstrap.hooks]
+pre-dotfiles = """
 for f in .bashrc .config/fish/config.fish; do
   if [ -f "$HOME/$f" ] && [ ! -L "$HOME/$f" ]; then
     mv "$HOME/$f" "$HOME/$f.pre-dotfiles"
   fi
 done
-stow -R --no-folding -t ~ bash bin claude fish git mise nvim tmux
 """
 
+[bootstrap.repos."~/.config/tmux/plugins/tpm"]
+url = "https://github.com/tmux-plugins/tpm"
+
+[dotfiles]
+"~/.bashrc" = { source = "bash/.bashrc", mode = "symlink" }
+"~/.bash_aliases" = { source = "bash/.bash_aliases", mode = "symlink" }
+"~/.config/shell" = { source = "bash/.config/shell", mode = "symlink-each" }
+"~/.config/fish/config.fish" = { source = "fish/.config/fish/config.fish", mode = "symlink" }
+"~/.gitconfig" = { source = "git/.gitconfig", mode = "symlink" }
+"~/.config/mise" = { source = "mise/.config/mise", mode = "symlink-each" }
+"~/.config/nvim" = { source = "nvim/.config/nvim", mode = "symlink-each" }
+"~/.config/tmux" = { source = "tmux/.config/tmux", mode = "symlink-each", exclude = ["plugins"] }
+
 [tasks.tools]
-description = "install pinned tools from the stowed global and neovim configs"
-depends = ["stow"]
+description = "install pinned tools from the linked global and neovim configs"
 run = """
 mise install
 # rquickjs-sys runs bindgen, which finds no stdbool.h without gcc's headers.
 BINDGEN_EXTRA_CLANG_ARGS="-I$(cc -print-file-name=include)" mise -C ~/.config/nvim install
 """
 
-[tasks.tmux-plugins]
-run = '[ -d ~/.config/tmux/plugins/tpm ] || git clone --depth 1 https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm'
-
-[tasks.claude]
-run = '[ -x "$HOME/.local/bin/claude" ] || curl -fsSL https://claude.ai/install.sh | bash'
-
-[tasks.agent-skills]
-description = "clone agent-skills and link it as ~/.claude/skills"
-run = "./scripts/install_agent_skills.sh"
-
 [tasks.bootstrap]
-description = "server profile: config + tools"
-depends = ["tools", "tmux-plugins", "claude", "agent-skills"]
+description = "shared profile: install toolchains and verify mise"
+depends = ["tools"]
 run = "mise doctor >/dev/null"
-
-[tasks.stow-desktop]
-run = "stow -R --no-folding -t ~ alacritty fuzzel ghostty hypr mako waybar wlogout xournalpp"
-
-[tasks.fonts]
-run = "./scripts/install_jetbrains_mono.sh"
-
-[tasks.desktop]
-description = "server profile plus laptop-only packages and fonts"
-depends = ["bootstrap", "stow-desktop", "fonts"]
-run = "true"
-
-[tasks.trackpoint]
-description = "thinkpad-only, uses sudo; not part of any profile"
-run = "./scripts/install_trackpoint.sh"
-
-[tasks.greetd]
-description = "laptop-only, uses sudo; not part of any profile"
-run = "./scripts/install_greetd.sh"
-
-[tasks.faillock]
-description = "laptop-only, uses sudo; not part of any profile"
-run = "./scripts/install_faillock.sh"

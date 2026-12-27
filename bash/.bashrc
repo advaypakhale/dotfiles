@@ -1,4 +1,4 @@
-# managed by dotfiles (stow bash); machine-local additions go in
+# managed by dotfiles (mise bootstrap); machine-local additions go in
 # ~/.config/shell/local.sh (untracked), not here
 
 case $- in *i*) ;; *) return ;; esac

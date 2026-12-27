@@ -11,5 +11,5 @@ uv = "latest"
 # its python would shadow the system 3.10 that ROS Humble is built against.
 
 [settings]
-# resolved versions + checksums pinned in mise.lock (stowed alongside)
+# resolved versions + checksums pinned in mise.lock (linked alongside)
 lockfile = true

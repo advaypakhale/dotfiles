@@ -1,5 +1,0 @@
-# Without --no-folding, stow makes ~/.claude this directory, and Claude Code's
-# credentials and session state would land in the repo.
-*
-!.gitignore
-!settings.json

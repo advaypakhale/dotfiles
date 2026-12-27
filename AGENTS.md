@@ -1,24 +1,24 @@
 # AGENTS.md
 
 User environment for any machine, including ones not administered: no root,
-one code path. `mise run bootstrap` (server) or `mise run desktop`.
+one code path. `mise bootstrap` (shared) or `mise -E laptop bootstrap`.
 
 - Scope test: on a machine I don't administer, is my environment broken
   without it? Yes → belongs here. Root setup for homelab machines belongs
   in the homelab ansible repo, which calls this one and is never called
   by it.
-- Root setup for my own laptop lives here as an opt-in mise task that uses
-  sudo and is in no profile, like `trackpoint` and `greetd`.
-- Prerequisites (git, curl, stow, a compiler) are the machine's job.
+- Arch/CachyOS laptop setup lives in `mise.laptop.toml` (`[bootstrap.packages]`,
+  `[bootstrap.files]`, `[bootstrap.services]`, `[dotfiles]`, and
+  `xournalpp-two-margins`), applied with `mise -E laptop bootstrap`.
+- Prerequisites (git, curl, a compiler) are the machine's job.
 - Tools are pinned in `mise/.config/mise/config.toml` + `mise.lock`; nvim
   stays on nightly. Neovim's own toolchain (node, python, and a source-built
   tree-sitter CLI) is pinned in `nvim/.config/nvim/mise.toml` instead, so it
-  stays off the login PATH. Claude Code installs via the native installer,
-  not npm.
-- All setup is mise tasks in `mise.toml`; scripts under `scripts/` are task
-  bodies, never invoked directly in docs.
-- Stow packages only contain files I author; mutable app state stays
-  untracked.
+  stays off the login PATH.
+- Setup is declarative in `mise.toml` and `mise.laptop.toml`; scripts under
+  `scripts/` are task bodies, never invoked directly in docs.
+- Dotfile directories only contain files I author; mutable app state stays
+  untracked (`mode = "symlink-each"`).
 - Load the `no-crap-docs` skill before writing docs, comments, or commits.
   Conventional Commits, no attribution footers. Subject only, unless the
   change needs a why the subject can't carry.

@@ -14,11 +14,13 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo apt-get install -y -q stow
       - run: curl -fsSL https://mise.run | sh
-      - run: ~/.local/bin/mise run bootstrap
+      - run: ~/.local/bin/mise trust --all
+      - run: ~/.local/bin/mise bootstrap --yes
       - name: rerun must be idempotent
-        run: ~/.local/bin/mise run bootstrap
+        run: ~/.local/bin/mise bootstrap --yes
+      - name: validate laptop config
+        run: ~/.local/bin/mise -E laptop bootstrap dotfiles status
       - name: nvim smoke test
         run: |
           eval "$(~/.local/bin/mise activate bash --shims)"
