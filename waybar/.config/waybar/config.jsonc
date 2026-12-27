@@ -87,9 +87,11 @@
   },
 
   "battery": {
-    "format": "<span size='13pt'>{icon}</span>  {capacity}%",
-    "format-charging": "<span size='13pt'> {icon}</span>  {capacity}%",
-    "format-icons": ["", "", "", "", ""],
+    "format": "<span weight='normal' size='13pt'>{icon}</span> {capacity}%",
+    "format-icons": {
+      "default": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+      "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+    },
     "states": { "warning": 20, "critical": 10 },
     "tooltip-format": "{timeTo}",
     "on-click": "bar-power"
